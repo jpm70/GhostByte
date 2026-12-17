@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google" content="notranslate">
+<title>GhostByte — Un Fantasma en el Sistema</title>
+<meta name="description" content="GhostByte: juego de plataformas del fantasma de Un Fantasma en el Sistema dentro de un ordenador infectado. Se juega con mando o con teclado.">
+<link rel="icon" href="img/logo.png">
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#marco{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+canvas{position:absolute;image-rendering:pixelated;image-rendering:crisp-edges}
+#ui{pointer-events:none}
+noscript{color:#fff;font:20px sans-serif}
+</style>
+</head>
+<body>
+<div id="marco"><canvas id="juego" width="480" height="270"></canvas><canvas id="ui"></canvas></div>
+<noscript>GhostByte necesita JavaScript.</noscript>
+<!-- traductor de mandos de GhostJuegos (mismo dominio en GitHub Pages); si no está, se usa el mando tal cual -->
+<script src="/GhostJuegos/js/mando.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/sonido.js"></script>
+<script src="js/entrada.js"></script>
+<script src="js/niveles.js"></script>
+<script src="js/juego.js"></script>
+</body>
+</html>
