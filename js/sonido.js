@@ -63,6 +63,9 @@
     golpeJefe: function (t) { golpe(efectos, t, 0.4, 0.6, 700); nota(efectos, 'square', 160, t, 0.3, 0.3, 45); },
     explosion: function (t) { golpe(efectos, t, 0.6, 0.6, 500); },
     menu: function (t) { nota(efectos, 'square', 880, t, 0.05, 0.12); },
+    muelle: function (t) { nota(efectos, 'square', 180, t, 0.22, 0.2, 980); },
+    clang: function (t) { golpe(efectos, t, 0.12, 0.3, 5000, 'highpass'); nota(efectos, 'square', 420, t, 0.12, 0.12, 300); },
+    laser: function (t) { nota(efectos, 'sawtooth', 1400, t, 0.18, 0.05, 700); },
     ok: function (t) { nota(efectos, 'square', 660, t, 0.06, 0.16); nota(efectos, 'square', 990, t + 0.06, 0.09, 0.16); }
   };
   function sfx(n) { if (activo() && SFX[n]) { SFX[n](ac.currentTime); } }
@@ -84,6 +87,33 @@
       { tipo: 'triangle', vol: 0.28, notas:
         'D2 D3 D2 D3 D2 D3 C3 C#3  D2 D3 D2 D3 Bb1 Bb2 A1 A2  D2 D3 D2 D3 D2 D3 F2 G2  A1 A2 A1 A2 A1 A2 C#3 E3' },
       { tipo: 'ruido', notas: 'k x k x k x k k' }
+    ] },
+    red: { bpm: 150, canales: [
+      { tipo: 'square', vol: 0.1, notas:
+        'E5 . E5 G5 . E5 D5 .  B4 - D5 - E5 - . .  E5 . E5 G5 . A5 B5 .  A5 - G5 - E5 - . . ' +
+        'C5 . C5 E5 . G5 E5 .  D5 - B4 - G4 - . .  A4 . B4 C5 . D5 E5 .  B4 - - - . . . .' },
+      { tipo: 'triangle', vol: 0.27, notas:
+        'E2 E3 E2 E3 E2 E3 E2 E3  E2 E3 E2 E3 D2 D3 D2 D3  E2 E3 E2 E3 E2 E3 G2 G3  A2 A3 A2 A3 B1 B2 B1 B2 ' +
+        'C3 C3 C2 C3 C3 C2 C3 C2  G2 G2 G1 G2 G2 G1 G2 G1  A2 A3 A2 A3 A2 A3 A2 A3  B1 B2 B1 B2 B1 B2 D#3 F#3' },
+      { tipo: 'ruido', notas: 'k . x k k . x .' }
+    ] },
+    nube: { bpm: 120, canales: [
+      { tipo: 'triangle', vol: 0.26, notas:
+        'F5 - A5 - C6 - A5 G5  F5 - - - C5 - D5 E5  F5 - A5 - C6 - D6 C6  Bb5 - - - G5 - - - ' +
+        'A5 - G5 F5 G5 - A5 -  F5 - D5 - C5 - - -  D5 - E5 - F5 - G5 -  A5 - - - - - . .' },
+      { tipo: 'square', vol: 0.05, notas:
+        'F3 C4 A3 C4 F3 C4 A3 C4  F3 C4 A3 C4 F3 C4 A3 C4  F3 C4 A3 C4 F3 C4 A3 C4  G2 D3 Bb2 D3 G2 D3 Bb2 D3 ' +
+        'F3 C4 A3 C4 F3 C4 A3 C4  D3 A3 F3 A3 D3 A3 F3 A3  Bb2 F3 D3 F3 Bb2 F3 D3 F3  C3 G3 E3 G3 C3 G3 E3 G3' },
+      { tipo: 'ruido', notas: 'k . . . x . . .' }
+    ] },
+    nucleo: { bpm: 156, canales: [
+      { tipo: 'square', vol: 0.1, notas:
+        'C5 . C5 Eb5 . C5 G5 .  F5 Eb5 D5 - C5 - . .  C5 . C5 Eb5 . F5 G5 .  Ab5 - G5 - F5 - Eb5 D5 ' +
+        'Eb5 . Eb5 G5 . Eb5 Bb5 .  Ab5 G5 F5 - Eb5 - . .  D5 . D5 F5 . Ab5 G5 F5  G5 - - - B4 - D5 -' },
+      { tipo: 'triangle', vol: 0.28, notas:
+        'C2 C3 C2 C3 C2 C3 C2 C3  C2 C3 C2 C3 C2 C3 Bb1 B1  C2 C3 C2 C3 C2 C3 C2 C3  Ab1 Ab2 Ab1 Ab2 F1 F2 G1 G2 ' +
+        'Eb2 Eb3 Eb2 Eb3 Eb2 Eb3 Eb2 Eb3  Ab1 Ab2 Ab1 Ab2 Ab1 Ab2 Ab1 Ab2  Bb1 Bb2 Bb1 Bb2 Bb1 Bb2 Bb1 Bb2  G1 G2 G1 G2 G1 G2 B1 D2' },
+      { tipo: 'ruido', notas: 'k . x . k k x k' }
     ] },
     titulo: { bpm: 96, canales: [
       { tipo: 'triangle', vol: 0.22, notas: 'E5 - C5 E5 A5 - G5 E5  F5 - E5 C5 A4 - - .  E5 - G5 E5 C5 - D5 E5  D5 - B4 G4 D5 - - -' },
